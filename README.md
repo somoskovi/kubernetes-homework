@@ -66,6 +66,12 @@ A HPA becsült replikaszám képlete: új replika = felfelé kerekítve(jelenleg
 ## 8. Fault tolerance
 Egy python-backend pod és az nginx-frontend pod kézi törlése (kubectl delete pod) után a Kubernetes mindkettő helyett automatikusan új podot indított, és az alkalmazás elérhető maradt.
 
+- Deployment: kezeli a ReplicaSeteket és az alkalmazás frissítéseit.
+- ReplicaSet: biztosítja, hogy mindig a megadott számú pod fusson, és pótolja a kiesőt.
+- Service: állandó IP-t és DNS-nevet ad a podok elé, és elosztja köztük a kéréseket.
+- Miért nem törik el végleg az alkalmazás pod törlésekor: a ReplicaSet azonnal létrehoz egy új podot, és amint az elkészül, a Service újra küld rá kéréseket.
+- HPA replikaszám Python pod törlésekor: a HPA kívánt replikaszáma változatlan marad (ha a terhelés nem változik jelentősen), a ReplicaSet pedig pótolja a törölt podot.
+
 ## 9. Helm
 Az alkalmazás a helm/webapp/ (d8bpykhw) Helm chartban van. A fő beállítások a values.yaml fájlban módosíthatók, a checksum/config annotáció miatt ConfigMap-változáskor a podok maguktól újraindulnak.
 
