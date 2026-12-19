@@ -85,22 +85,22 @@ A helm uninstall törli a chart összes erőforrását (Deploymentek, Service-ek
 A képernyőképek a screenshots mappában találhatók:
 
 1. Működő Nginx frontend:
-![Nginx frontend](screenshots/1-nginxfrontend)
+![Nginx frontend](screenshots/1-nginxfrontend.png)
 
 2. Kommunikáció a Python backenddel (/api/message, /api/compute, /health):
-![Backend communication](screenshots/2-pythonbackend)
+![Backend communication](screenshots/2-pythonbackend.png)
 
 3. Különböző Python backend hostname-ek (/api/info):
-![Different hostnames](screenshots/3-backendhostnames)
+![Different hostnames](screenshots/3-backendhostnames.png)
 
 4. CPU-fogyasztás terhelés közben:
-![CPU consumption](screenshots/4-cpuconsumption)
+![CPU consumption](screenshots/4-cpuconsumption.png)
 
 5. HPA felfelé skálázás (2-ről 5 replikára):
-![HPA scale up](screenshots/5-hpa_scale_up)
+![HPA scale up](screenshots/5-hpa_scale_up.png)
 
 6. HPA visszaskálázás (5-ről 2 replikára):
-![HPA scale down](screenshots/6-hpa_scale_down)
+![HPA scale down](screenshots/6-hpa_scale_down.png)
 
 7. Helm telepítés és upgrade:
-![Helm install and upgrade](screenshots/7-helm_install_and_upgrade)
+![Helm install and upgrade](screenshots/7-helm_install_and_upgrade.png)
