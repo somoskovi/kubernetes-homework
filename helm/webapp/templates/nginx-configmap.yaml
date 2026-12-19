@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  default.conf: |
+    server {
+        listen 80;
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+        }
+        location = /health {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><title>{{ .Values.nginx.htmlTitle }}</title></head>
+    <body>
+      <h1>{{ .Values.nginx.htmlTitle }}</h1>
+      <button onclick="call('/api/message')">Message</button>
+      <button onclick="call('/api/info')">Info</button>
+      <button onclick="call('/api/compute?seconds=5')">Compute (5s)</button>
+      <button onclick="call('/health')">Health</button>
+      <pre id="out">Click a button...</pre>
+      <script>
+        async function call(url) {
+          document.getElementById('out').textContent = 'Loading...';
+          const res = await fetch(url);
+          document.getElementById('out').textContent = await res.text();
+        }
+      </script>
+    </body>
+    </html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>K8s App</title></head>
+<body>
+  <h1>Kubernetes Homework</h1>
+  <button onclick="call('/api/message')">Message</button>
+  <button onclick="call('/api/info')">Info</button>
+  <button onclick="call('/api/compute?seconds=5')">Compute (5s)</button>
+  <button onclick="call('/health')">Health</button>
+  <pre id="out">Click a button...</pre>
+  <script>
+    async function call(url) {
+      document.getElementById('out').textContent = 'Loading...';
+      const res = await fetch(url);
+      document.getElementById('out').textContent = await res.text();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: d8bpykhw
+description: Two-tier Nginx and Python app with HPA and load generator
+type: application
+version: 0.1.0
+appVersion: "1.0"
